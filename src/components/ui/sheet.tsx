@@ -28,7 +28,7 @@ export function SheetContent({
       <Drawer.Overlay className="fixed inset-0 z-50 bg-ploy-background-inverse/40" />
       <Drawer.Content
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[85vh] max-w-3xl flex-col rounded-t-[2rem] bg-ploy-background-primary px-6 pb-safe pt-3 shadow-app-xl outline-none",
+          "fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[85vh] max-w-3xl flex-col overflow-hidden rounded-t-[2rem] bg-ploy-background-primary px-6 pb-safe pt-3 shadow-app-xl outline-none",
           className,
         )}
       >
@@ -39,7 +39,7 @@ export function SheetContent({
         ) : (
           <Drawer.Description className="sr-only">{title}</Drawer.Description>
         )}
-        <div className="mt-5 overflow-y-auto pb-6">{children}</div>
+        <div className="mt-5 overflow-y-auto overflow-x-hidden pb-6">{children}</div>
       </Drawer.Content>
     </Drawer.Portal>
   );

@@ -28,16 +28,16 @@
   },
   "exports": {
     ".": {
+      "types": "./dist/types/index.d.ts",
       "import": "./dist/index.js",
-      "require": "./dist/index.cjs",
-      "types": "./dist/types/index.d.ts"
+      "require": "./dist/index.cjs"
     },
     "./package.json": "./package.json",
     "./theme": "./dist/junction.css",
     "./tokens": {
+      "types": "./dist/types/tokens.d.ts",
       "import": "./dist/tokens.js",
-      "require": "./dist/tokens.cjs",
-      "types": "./dist/types/tokens.d.ts"
+      "require": "./dist/tokens.cjs"
     }
   },
   "files": [

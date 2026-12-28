@@ -1,32 +1,40 @@
 import React from "react";
-import { colors, pastels, tokens } from "@lifeatjntuh/junction/tokens";
+import { colors, pastels, promptColors, radii, shadows, tokens } from "@lifeatjntuh/junction/tokens";
 import { Demo, Stack } from "./Demo";
 
+const LIGHT_HEXES = new Set<string>([
+  colors.cream,
+  ...Object.values(pastels),
+  promptColors.lime,
+  promptColors.skyBlue,
+  promptColors.lavender,
+  promptColors.yellow,
+  promptColors.softPink,
+]);
+
 function Swatch({ name, hex, use }: { name: string; hex: string; use?: string }) {
-  const dark = hex === "#fff7ee";
+  const darkText = LIGHT_HEXES.has(hex);
+  const isCream = hex === colors.cream;
   return (
     <div
       style={{
         background: hex,
-        color: dark ? "#1f1235" : "#fff",
+        color: darkText ? colors.plum : "#fff",
         borderRadius: 32,
         padding: 20,
         display: "flex",
         flexDirection: "column",
         justifyContent: "flex-end",
         aspectRatio: "4 / 3",
-        // Cream is near-white on the cream page: give it a real border,
-        // otherwise only a 6%-opacity hairline shows and the swatch
-        // disappears into the background.
-        boxShadow: dark
+        boxShadow: isCream
           ? "inset 0 0 0 2px rgb(31 18 53 / 0.22)"
-          : "inset 0 0 0 1px rgb(31 18 53 / 0.06)",
+          : "inset 0 0 0 1px rgb(31 18 53 / 0.08)",
       }}
     >
       <p style={{ fontFamily: "Fredoka, sans-serif", fontSize: 20, fontWeight: 600, margin: 0 }}>{name}</p>
       <p style={{ fontSize: 14, opacity: 0.8, margin: 0 }}>{hex}</p>
       {use ? (
-        <p style={{ fontSize: 12, opacity: 0.7, margin: 0 }}>{use}</p>
+        <p style={{ fontSize: 12, opacity: 0.72, margin: 0 }}>{use}</p>
       ) : null}
     </div>
   );
@@ -38,6 +46,16 @@ const CORE = [
   { name: "Hot pink", hex: colors.hotPink, use: "Main buttons, highlights" },
   { name: "Orange", hex: colors.orange, use: "Ticker, second accent" },
   { name: "Violet", hex: colors.violet, use: "Small accents only" },
+];
+
+const PROMPT_LIST = [
+  { name: "Hot pink", hex: promptColors.hotPink },
+  { name: "Orange", hex: promptColors.orange },
+  { name: "Lime", hex: promptColors.lime },
+  { name: "Sky blue", hex: promptColors.skyBlue },
+  { name: "Lavender", hex: promptColors.lavender },
+  { name: "Yellow", hex: promptColors.yellow },
+  { name: "Soft pink", hex: promptColors.softPink },
 ];
 
 export function TokensDemo() {
@@ -54,6 +72,33 @@ export function TokensDemo() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: 12 }}>
           {(Object.entries(pastels) as [string, string][]).map(([name, hex]) => (
             <Swatch key={name} name={name[0].toUpperCase() + name.slice(1)} hex={hex} />
+          ))}
+        </div>
+      </Demo>
+      <Demo label="3D Prompt Palette — tokens.promptColors (max 2 colours per 3D object)">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: 12 }}>
+          {PROMPT_LIST.map((p) => (
+            <Swatch key={p.name} {...p} />
+          ))}
+        </div>
+      </Demo>
+      <Demo label="Radii & Shadows — tokens.radii and tokens.shadows">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 12 }}>
+          {(Object.entries(radii) as [string, string][]).map(([name, value]) => (
+            <div
+              key={name}
+              style={{
+                background: "#fff",
+                color: colors.plum,
+                borderRadius: value,
+                padding: 16,
+                boxShadow: shadows.appMd,
+                fontSize: 13,
+              }}
+            >
+              <div style={{ fontWeight: 600 }}>radii.{name}</div>
+              <div style={{ opacity: 0.7, fontFamily: "ui-monospace, monospace" }}>{value}</div>
+            </div>
           ))}
         </div>
       </Demo>

@@ -294,8 +294,8 @@ export function ProfileCard({
         {/* Name, Handle & Role */}
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <h3 className="truncate font-app text-lg font-bold tracking-tight text-ploy-text-primary sm:text-xl">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <h3 className="font-app text-lg font-bold tracking-tight text-ploy-text-primary sm:text-xl">
                 {name}
               </h3>
               {badge && (

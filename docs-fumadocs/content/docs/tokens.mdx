@@ -42,6 +42,22 @@ One pastel per panel or post — never two pastels fighting on one surface.
 The `--panel-*` variables are the same ones the
 [Social primitives](/docs/social-media-kit/primitives) use (`PASTEL`).
 
+## 3D prompt palette
+
+Seven colours used in the [Make more 3D objects](/docs/brand/make-3d) prompt
+template (`tokens.promptColors`). Use at most two colours per object on a
+transparent 1:1 square.
+
+| Token | Value |
+| --- | --- |
+| `hotPink` | `#FF2E7E` |
+| `orange` | `#FF7A2F` |
+| `lime` | `#C6F36B` |
+| `skyBlue` | `#8EC5FF` |
+| `lavender` | `#C9B6FF` |
+| `yellow` | `#FFE45C` |
+| `softPink` | `#FF8FC0` |
+
 ## Fonts
 
 | Token | Typeface | Use |
@@ -49,20 +65,31 @@ The `--panel-*` variables are the same ones the
 | Heading | Fredoka 600–700 | Website headlines, sentence case |
 | Social | Bricolage Grotesque, extra bold, condensed | Social headlines, all caps, under six words |
 | Body | Plus Jakarta Sans 400 | Body text; 600–700 for buttons, chips, labels |
-| App | Lexend | App screens (Event Tracker, Buddy apps) |
+| App | Lexend 500–700 | App screens (Event Tracker, Buddy apps) |
 
-## Shapes
+## Shapes & Radii
 
-- **Panels and cards:** 32px corners (`radii.card: 2rem`).
-- **Photos inside cards:** 16–24px corners (`radii.photo: 1.25rem`).
-- **Buttons and chips:** fully round (`radii.pill: 999px`).
-- **App cards:** 1rem (`radii.app`).
-- No thick outlines, no hard offset shadows — soft shadows only.
+| Token | Value | Use |
+| --- | --- | --- |
+| `radii.base` | `1.5rem` (24px) | Base radius (`--radius`) |
+| `radii.card` | `2rem` (32px) | Panels and cards |
+| `radii.photo` | `1.25rem` (20px) | Photos inside cards (16–24px) |
+| `radii.pill` | `999px` | Buttons, chips and inputs |
+| `radii.app` | `1rem` (16px) | App kit cards (`rounded-app`) |
+
+No thick outlines, no hard offset shadows — soft shadows only.
 
 ## Shadows
 
-Soft, wide shadows (`shadows.appXs`–`appXl`), plus a pink `glow` and
-`action` shadow reserved for the one main button on a screen.
+| Token | Value | Use |
+| --- | --- | --- |
+| `shadows.appXs` | `0px 2px 10px -2px rgb(31 18 53 / 0.04)` | Subtle app inputs / rows |
+| `shadows.appSm` | `0px 4px 20px -2px rgb(31 18 53 / 0.05)` | Secondary app buttons / tab tracks |
+| `shadows.appMd` | `0px 4px 20px -2px rgb(31 18 53 / 0.07)` | App cards |
+| `shadows.appLg` | `0px 8px 28px -4px rgb(31 18 53 / 0.09)` | Elevated cards |
+| `shadows.appXl` | `0px 12px 36px -4px rgb(31 18 53 / 0.12)` | Sheets, popovers, toasts |
+| `shadows.glow` | `0px 4px 20px -2px rgb(240 32 143 / 0.28)` | Primary app CTA |
+| `shadows.action` | `0px 8px 24px -4px rgb(240 32 143 / 0.4)` | Hover/emphasis on primary app CTA |
 
 ## Rules
 

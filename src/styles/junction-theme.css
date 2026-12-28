@@ -270,6 +270,9 @@
   --font-body-bold-weight: 700;
   --font-body-letter-spacing: normal;
   --font-body-line-height: 1.55;
+  --font-eyebrow-weight: 600;
+  --font-eyebrow-letter-spacing: 0.08em;
+  --font-eyebrow-line-height: 1.2;
   --font-button-weight: 700;
   --font-button-letter-spacing: normal;
   --font-button-line-height: 1;
