@@ -149,21 +149,21 @@ const DAY_2_EVENTS: ScheduleEvent[] = [
 ];
 
 const DO_RULES = [
-  "One pastel or one solid colour per post; hot pink is the highlight.",
-  "Real campus photos always carry the photographer's credit.",
-  "One 3D object per post at most.",
+  "Grotesk for the big social headline, round font for captions and the website.",
+  "One pastel or one solid color per post. Hot pink is the highlight.",
+  "Real campus photos, always with the photographer's credit.",
+  "One 3D object per post at most, placed away from the text.",
   "Sign every post with the @lifeatjntuh pill.",
-  "Keep social grotesk headlines all caps and under six words.",
-  "Use Solar linear icons across App kit screens.",
+  "Mention the WhatsApp Channel for people who aren't on Instagram.",
 ];
 
 const DONT_RULES = [
-  "Never mix two pastels fighting on the same surface.",
-  "Don't use thick outlines or hard offset shadows — soft shadows only.",
-  "Don't put text in the top 250px or bottom 300px of a story.",
-  "Don't name admins — LifeOps credit goes to codenames.",
-  "Don't hardcode hex values when a token or CSS variable exists.",
-  "Don't use Fredoka for dense app lists — use Lexend + Plus Jakarta Sans.",
+  "Thick outlines or hard offset shadows.",
+  "Two headline fonts in the same headline.",
+  "More than six words in a grotesk headline.",
+  "Stretched or squashed logos and photos.",
+  "Text inside the story's top 250px or bottom 300px.",
+  "Names of admins. LifeOps credit goes to codenames.",
 ];
 
 function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: React.ReactNode }) {
