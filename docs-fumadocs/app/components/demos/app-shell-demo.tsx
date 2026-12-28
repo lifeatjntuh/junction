@@ -32,7 +32,7 @@ export function AppShellDemo() {
 export function AppMenuRowDemo() {
   return (
     <Demo label="Settings rows — icon in a pastel circle, label, hint, chevron">
-      <div style={{ background: "#fff", borderRadius: 16, overflow: "hidden" }}>
+      <div style={{ background: "var(--ploy-background-secondary)", borderRadius: 16, overflow: "hidden" }}>
         <AppMenuRow icon={BellIcon} label="Notifications" hint="On" />
         <AppMenuRow icon={SettingsMinimalisticIcon} label="Settings" />
         <AppMenuRow icon={AltArrowRightIcon} label="About LifeatJNTUH" hint="v0.1.0" href="#" />
