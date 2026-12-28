@@ -82,10 +82,24 @@ export const shadows = {
   action: "0px 8px 24px -4px rgb(240 32 143 / 0.4)",
 } as const;
 
+/** 3D object prompt palette (max 2 colours per object on transparent 1:1). */
+export const promptColors = {
+  hotPink: "#FF2E7E",
+  orange: "#FF7A2F",
+  lime: "#C6F36B",
+  skyBlue: "#8EC5FF",
+  lavender: "#C9B6FF",
+  yellow: "#FFE45C",
+  softPink: "#FF8FC0",
+} as const;
+
+export type PromptColorName = keyof typeof promptColors;
+
 /** The whole token set, in one typed object. */
 export const tokens = {
   colors,
   pastels,
+  promptColors,
   fonts,
   radii,
   shadows,

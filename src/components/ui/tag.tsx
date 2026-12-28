@@ -10,7 +10,7 @@ const tagVariants = cva(
         white: "bg-ploy-background-secondary/80 text-ploy-text-primary",
         dark: "bg-ploy-background-inverse text-ploy-text-inverse",
         pink: "bg-ploy-accent-primary text-ploy-text-on-accent-primary",
-        glass: "bg-white/20 text-white backdrop-blur",
+        glass: "bg-black/35 text-white backdrop-blur-sm",
         pinkSoft: "bg-[var(--panel-pink)] text-ploy-accent-primary-800",
         lime: "bg-[var(--panel-lime)] text-ploy-text-primary",
         blue: "bg-[var(--panel-blue)] text-ploy-text-primary",
